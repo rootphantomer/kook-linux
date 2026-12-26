@@ -167,4 +167,4 @@ npm run test:smoke
 
 ## 许可证
 
-MIT，见 `package.json` 中的 `license` 字段。
+MIT，见 [LICENSE](LICENSE)。
