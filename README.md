@@ -113,12 +113,7 @@ npm run clean          # 清理 node_modules 与 dist
 
 ### 发布
 
-```sh
-git tag v1.x.y
-git push origin v1.x.y
-```
-
-发布由人工打 tag 并上传 `dist/` 下的 AppImage / deb 到 [Releases](https://github.com/rootphantomer/kook-linux/releases)；当前没有自动 release 流水线。`.github/workflows/ci.yml` 在任意分支 push / PR 上跑 `check → test:smoke → build:linux → test:fuses → test:boot`，只验证不发版。所有 `actions/*` 都 pin 到 commit SHA，改动时须同步注释。
+在 GitHub 上创建并发布一个 `vX.Y.Z` release，`.github/workflows/release.yml` 会在 `ubuntu-24.04` 上执行 `check → build:linux → test:fuses → test:boot`，再把 `dist/` 下的 AppImage / deb（x64 + arm64）上传到该 release。`.github/workflows/ci.yml` 在任意分支 push / PR 上跑同样的验证，只验证不发版。所有 `actions/*` 都 pin 到 commit SHA，改动时须同步注释。
 
 ## 安全
 
@@ -139,6 +134,7 @@ git push origin v1.x.y
 | `package.json` | npm scripts 与 electron-builder 配置 |
 | `scripts/` | 语法 / 权限断言、离线页冒烟、fuses 与启动校验 |
 | `.github/workflows/ci.yml` | push / PR 验证流水线 |
+| `.github/workflows/release.yml` | release 发布后构建并上传产物 |
 | `assets/icon.png` | 官方 KOOK 图标（512×512 RGBA），同时用作 Linux 图标与托盘图标 |
 | `assets/icon-256.png`, `assets/icon-512.png` | 其他尺寸的图标资源 |
 

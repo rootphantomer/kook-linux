@@ -1,6 +1,6 @@
 name: CI
 
-# 只做验证，不发版；发布由人工打 tag / 手动上传产物完成。
+# 只做验证，不发版；发布由 release.yml 在 release 发布后构建并上传产物。
 on:
   push:
     branches: ['**']
